@@ -58,10 +58,11 @@ router.get(
   getStudentCourses
 );
 
-// Get all students enrolled in a specific course
+// Get all students enrolled in a specific course (Teacher only)
 router.get(
   '/:courseId/students',
   verifyToken,
+  requireTeacher,
   getCourseStudents
 );
 

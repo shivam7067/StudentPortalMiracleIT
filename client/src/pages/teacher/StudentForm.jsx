@@ -75,7 +75,7 @@ export default function StudentForm() {
             setFormData({
               name: existing.name || '',
               email: existing.email || '',
-              password: existing.password || 'student123',
+              password: '',
               rollNo: existing.rollNo || '',
               phone: existing.phone || '',
               course: existing.course || 'MERN Stack Development',
@@ -137,6 +137,10 @@ export default function StudentForm() {
         attendance: Number(formData.attendance),
         cgpa: Number(formData.cgpa),
       };
+
+      if (isEditing && !payload.password.trim()) {
+        delete payload.password;
+      }
 
       if (isEditing) {
         await api.put(`/students/${id}`, payload);
@@ -251,17 +255,19 @@ export default function StudentForm() {
             {/* Password */}
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                Portal Password <span className="text-rose-400">*</span>
+                Portal Password {!isEditing && <span className="text-rose-400">*</span>}
               </label>
               <input
                 type="text"
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="e.g., student123"
+                placeholder={isEditing ? 'Leave blank to keep existing password' : 'e.g., student123'}
                 className="w-full px-4 py-2.5 bg-slate-950/90 border border-slate-800 rounded-xl text-xs sm:text-sm text-slate-100 font-mono placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
               />
-              <p className="text-[10px] text-slate-500 mt-1">Default demo login password</p>
+              <p className="text-[10px] text-slate-500 mt-1">
+                {isEditing ? 'Only enter a value if you want to reset the password' : 'Default demo login password'}
+              </p>
             </div>
 
             {/* Phone */}

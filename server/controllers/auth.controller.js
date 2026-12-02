@@ -65,10 +65,18 @@ const loginUser = async (req, res) => {
         });
       }
 
+      const jwtSecret = process.env.JWT_SECRET;
+      if (!jwtSecret) {
+        return res.status(500).json({
+          success: false,
+          message: 'Server authentication is not configured (missing JWT_SECRET).',
+        });
+      }
+
       // Generate JWT Token
       const token = jwt.sign(
         { id: teacher._id, role: 'teacher', email: teacher.email, name: teacher.name },
-        process.env.JWT_SECRET || 'your_jwt_secret_key',
+        jwtSecret,
         { expiresIn: '7d' }
       );
 
@@ -85,7 +93,13 @@ const loginUser = async (req, res) => {
         status: teacher.status || 'Active',
       };
 
-      res.cookie('token', token, { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 });
+      const isProd = process.env.NODE_ENV === 'production';
+      res.cookie('token', token, {
+        httpOnly: true,
+        sameSite: isProd ? 'none' : 'lax',
+        secure: isProd,
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+      });
 
       return res.status(200).json({
         success: true,
@@ -120,6 +134,14 @@ const loginUser = async (req, res) => {
         });
       }
 
+      const jwtSecret = process.env.JWT_SECRET;
+      if (!jwtSecret) {
+        return res.status(500).json({
+          success: false,
+          message: 'Server authentication is not configured (missing JWT_SECRET).',
+        });
+      }
+
       // Generate JWT Token
       const token = jwt.sign(
         {
@@ -129,14 +151,20 @@ const loginUser = async (req, res) => {
           name: student.name,
           rollNo: student.rollNo,
         },
-        process.env.JWT_SECRET || 'your_jwt_secret_key',
+        jwtSecret,
         { expiresIn: '7d' }
       );
 
       // Dynamically calculate metrics from database records (Requirement 9 & 10)
       const enrichedStudent = await calculateStudentMetrics(student);
 
-      res.cookie('token', token, { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 });
+      const isProd = process.env.NODE_ENV === 'production';
+      res.cookie('token', token, {
+        httpOnly: true,
+        sameSite: isProd ? 'none' : 'lax',
+        secure: isProd,
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+      });
 
       return res.status(200).json({
         success: true,
@@ -196,7 +224,12 @@ const getMe = async (req, res) => {
 
 // ==================== LOGOUT ====================
 const logoutUser = (req, res) => {
-  res.clearCookie('token');
+  const isProd = process.env.NODE_ENV === 'production';
+  res.clearCookie('token', {
+    httpOnly: true,
+    sameSite: isProd ? 'none' : 'lax',
+    secure: isProd,
+  });
   res.status(200).json({
     success: true,
     message: 'Logged out successfully',

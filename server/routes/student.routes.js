@@ -28,6 +28,6 @@ router.delete('/:id', verifyToken, requireTeacher, deleteStudent);
 
 // Backward compatibility routes
 router.post('/login', studentlogin);
-router.post('/register', studentregister);
+router.post('/register', verifyToken, requireTeacher, studentregister);
 
 module.exports = router;

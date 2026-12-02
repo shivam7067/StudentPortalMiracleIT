@@ -17,20 +17,30 @@ const adminRouter = require('./routes/admin.routes');
 const testRouter = require('./routes/test.routes');
 const placementRouter = require('./routes/placement.routes');
 const feedbackRouter = require('./routes/feedback.routes');
+const compilerRouter = require('./routes/compiler.routes');
 
 const app = express();
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'https://student-portal-miracle-it-bay.vercel.app',
+  ...(process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean)
+    : []),
+];
 
 // Middleware configuration
 app.use(cookieParser());
 app.use(
   cors({
-    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: allowedOrigins,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 
 // API Endpoints
 app.use('/api/auth', authRouter);
@@ -43,6 +53,7 @@ app.use('/api/enrollment', enrollmentRouter);
 app.use('/api/tests', testRouter);
 app.use('/api/placements', placementRouter);
 app.use('/api/feedback', feedbackRouter);
+app.use('/api/compiler', compilerRouter);
 
 // Backward compatibility routes
 app.use('/api/teacher', adminRouter);

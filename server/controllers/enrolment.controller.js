@@ -245,6 +245,13 @@ const getStudentCourses = async (req, res) => {
       });
     }
 
+    if (req.user?.role !== 'teacher' && req.user?.id !== student._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: 'Access denied. You can only view your own enrolled courses.',
+      });
+    }
+
     const enrollments = await Enrollment.find({
       student: student._id,
       status: 'active',

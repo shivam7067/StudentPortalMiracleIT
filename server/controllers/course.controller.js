@@ -175,8 +175,23 @@ const updateCourse = async (req, res) => {
       }
     }
 
-    Object.keys(updates).forEach((key) => {
-      if (key !== '_id' && key !== '__v') {
+    const allowedFields = [
+      'code',
+      'title',
+      'instructor',
+      'description',
+      'level',
+      'duration',
+      'enrolledStudents',
+      'maxCapacity',
+      'projectsCount',
+      'status',
+      'tags',
+      'badge',
+    ];
+
+    allowedFields.forEach((key) => {
+      if (updates[key] !== undefined) {
         course[key] = updates[key];
       }
     });

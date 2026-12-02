@@ -19,8 +19,16 @@ const verifyToken = (req, res, next) => {
       });
     }
 
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret) {
+      return res.status(500).json({
+        success: false,
+        message: 'Server authentication is not configured (missing JWT_SECRET).',
+      });
+    }
+
     // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret_key');
+    const decoded = jwt.verify(token, jwtSecret);
     req.user = decoded; // Contains id, role, email, etc.
     next();
   } catch (error) {

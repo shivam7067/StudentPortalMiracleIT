@@ -157,7 +157,24 @@ const updateTest = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Test not found' });
     }
 
-    Object.assign(test, req.body);
+    const updatableFields = [
+      'title',
+      'subject',
+      'course',
+      'courseName',
+      'date',
+      'time',
+      'duration',
+      'totalMarks',
+      'status',
+      'type',
+      'instructions',
+    ];
+    updatableFields.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        test[field] = req.body[field];
+      }
+    });
     await test.save();
 
     res.status(200).json({

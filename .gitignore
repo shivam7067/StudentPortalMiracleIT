@@ -1,0 +1,79 @@
+# ==========================================
+# MERN Student Portal - Comprehensive .gitignore
+# ==========================================
+
+# 1. Environment & Secret Configuration Files
+# Ignore all .env files across all folders
+.env
+.env.*
+*.env
+client/.env
+client/.env.*
+client/.env.local
+server/.env
+server/.env.*
+
+# Explicitly preserve example/template environment files
+!.env.example
+!*.env.example
+!client/.env.example
+!server/.env.example
+
+# 2. Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+.pnp/
+.pnp.js
+
+# 3. Production & Build Outputs
+dist/
+dist-ssr/
+client/dist/
+build/
+out/
+*.local
+
+# 4. Logs & Process Artifacts
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# 5. OS & Filesystem Metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# 6. IDE & Editor Artifacts
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.bak
+*.tmp
+
+# 7. Testing & Cache
+coverage/
+.nyc_output/
+.cache/
+.vite/
+client/.vite/
+.eslintcache
+
+# 8. Local Backup / Stash Artifacts
+stash-backup.txt
+*.stash-backup.txt
